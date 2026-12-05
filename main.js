@@ -1,75 +1,106 @@
-const controls = [...document.querySelectorAll('[data-show]')];
-const screens = [...document.querySelectorAll('[data-screen]')];
-for (const control of controls) {
-  control.addEventListener('click', () => {
-    control.closest('.studio').dataset.mode = control.dataset.show;
-    for (const button of controls) {
-      button.setAttribute('aria-pressed', String(button === control));
+const phoneLayout = matchMedia('(max-width: 680px)');
+
+for (const preview of document.querySelectorAll('.project-window')) {
+  const viewport = preview.querySelector('.site-viewport');
+  const buttons = preview.querySelectorAll('[data-device-option]');
+  const screens = preview.querySelectorAll('[data-device-screen]');
+  let selectedByVisitor = false;
+
+  function selectDevice(device) {
+    preview.dataset.device = device;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.deviceOption === device));
     }
     for (const screen of screens) {
-      screen.hidden = screen.dataset.screen !== control.dataset.show;
+      screen.hidden = screen.dataset.deviceScreen !== device;
     }
-  });
-}
+    viewport.scrollTop = 0;
+  }
 
-for (const preview of document.querySelectorAll('.project-preview')) {
-  const buttons = preview.querySelectorAll('[data-view]');
-  const panes = preview.querySelectorAll('[data-pane]');
+  function selectDefaultDevice() {
+    if (!selectedByVisitor) selectDevice(phoneLayout.matches ? 'mobile' : 'desktop');
+  }
+
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-      for (const pane of panes) pane.hidden = pane.dataset.pane !== button.dataset.view;
+      if (button.dataset.deviceOption === preview.dataset.device) return;
+      selectedByVisitor = true;
+      selectDevice(button.dataset.deviceOption);
     });
   }
+  phoneLayout.addEventListener('change', selectDefaultDevice);
+  selectDefaultDevice();
 }
 
-const area = document.querySelector('#area');
-const areaDisplay = document.querySelector('#area-display');
-const estimate = document.querySelector('#estimate');
-const plan = document.querySelector('.room-plan');
-const dimensions = document.querySelector('#plan-size');
-const meters = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1, maximumFractionDigits:1});
-const rubles = new Intl.NumberFormat('ru-RU');
-function updateEstimate() {
-  const size = area.valueAsNumber;
-  const areaText = size + ' м²';
-  areaDisplay.textContent = areaText;
-  area.setAttribute('aria-valuetext', areaText);
-  // Проект «Люкс Монтаж»: 810 ₽/м², четыре светильника по 800 ₽ и обход трубы за 450 ₽.
-  estimate.value = 'от ' + rubles.format(size * 810 + 4 * 800 + 450) + ' ₽';
-  const width = Math.sqrt(size * 1.6);
-  dimensions.textContent = '≈ ' + meters.format(width) + ' × ' + meters.format(size / width) + ' м';
-  plan.style.setProperty('--plan-scale', 0.17 + 0.83 * Math.sqrt(size / 100));
-}
-area.addEventListener('input', updateEstimate);
-updateEstimate();
+const createOrder = document.querySelector('#create-order');
+const advanceOrder = document.querySelector('#advance-order');
+const askStatus = document.querySelector('#ask-status');
+const resetDemo = document.querySelector('#reset-demo');
+const orderCard = document.querySelector('#demo-order');
+const emptyOrder = document.querySelector('#empty-order');
+const orderStatus = document.querySelector('#order-status');
+const feed = document.querySelector('#bot-feed');
+const welcome = feed.firstElementChild;
 
-const query = document.querySelector('#catalog-query');
-const products = [...document.querySelectorAll('.product-list li')];
-const searchStatus = document.querySelector('#search-status');
-const suggestions = document.querySelectorAll('[data-term]');
-function filterCatalog() {
-  const normalized = query.value.trim().toLowerCase().replace(/фланцы/g, 'фланец');
-  const words = normalized.split(/\s+/);
-  let count = 0;
-  for (const product of products) {
-    const name = product.textContent.toLowerCase();
-    product.hidden = !words.every(word => name.includes(word));
-    if (!product.hidden) count++;
-  }
-  searchStatus.textContent = count ? 'Найдено позиций — ' + count : 'Совпадений нет. Попробуйте «трубы» или нажмите «Все товары».';
-  for (const button of suggestions) {
-    button.setAttribute('aria-pressed', String(normalized === button.dataset.term));
-  }
+const stages = [
+  { title: 'Новая', action: 'Взять в расчёт', notification: 'Новая заявка № 104.' },
+  { title: 'На расчёте', action: 'Отметить расчёт готовым', notification: 'Заявку № 104 взяли в расчёт.' },
+  { title: 'Расчёт готов', action: 'Расчёт готов', notification: 'По заявке № 104 готов расчёт.' },
+];
+let orderStage = -1;
+
+function appendMessage(text, sender) {
+  const message = document.createElement('p');
+  message.className = 'message ' + sender;
+  message.textContent = text;
+  feed.append(message);
+  feed.scrollTop = feed.scrollHeight;
 }
-query.addEventListener('input', filterCatalog);
-for (const button of suggestions) {
-  button.addEventListener('click', () => {
-    query.value = button.dataset.term;
-    filterCatalog();
-  });
+
+function showOrderStage() {
+  const current = stages[orderStage];
+  orderStatus.textContent = current.title;
+  orderStatus.dataset.stage = orderStage;
+  advanceOrder.textContent = current.action;
+  advanceOrder.disabled = orderStage === stages.length - 1;
+  appendMessage(current.notification, 'from-bot');
 }
-filterCatalog();
+
+createOrder.addEventListener('click', () => {
+  if (orderStage !== -1) return;
+  orderStage = 0;
+  emptyOrder.hidden = true;
+  orderCard.hidden = false;
+  createOrder.disabled = true;
+  askStatus.disabled = false;
+  resetDemo.disabled = false;
+  showOrderStage();
+  advanceOrder.focus({ preventScroll: true });
+});
+
+advanceOrder.addEventListener('click', () => {
+  if (orderStage < 0 || orderStage === stages.length - 1) return;
+  orderStage += 1;
+  showOrderStage();
+  if (advanceOrder.disabled) askStatus.focus({ preventScroll: true });
+});
+
+askStatus.addEventListener('click', () => {
+  if (orderStage < 0) return;
+  appendMessage('Какой статус у заявки № 104?', 'from-me');
+  appendMessage('Заявка № 104 · ' + stages[orderStage].title, 'from-bot');
+});
+
+resetDemo.addEventListener('click', () => {
+  orderStage = -1;
+  emptyOrder.hidden = false;
+  orderCard.hidden = true;
+  feed.replaceChildren(welcome);
+  createOrder.disabled = false;
+  askStatus.disabled = true;
+  resetDemo.disabled = true;
+  createOrder.focus({ preventScroll: true });
+});
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const hero = document.querySelector('.hero-band');
@@ -91,9 +122,9 @@ function requestScrollUpdate() {
 
     progress.style.transform = 'scaleX(' + (scrollable > 0 ? Math.min(1, position / scrollable) : 0) + ')';
     if (!scenePaused) {
-      const x = (0.5 - crossing) * bounds.width * .84;
-      const y = Math.sin(crossing * Math.PI) * -35 + 15;
-      flybyPlanet.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${crossing * 21 - 10}deg)`;
+      const x = (0.5 - crossing) * bounds.width * .73;
+      const y = Math.sin(crossing * Math.PI) * -19 + 8;
+      flybyPlanet.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${crossing * 9 - 4}deg)`;
     }
   });
 }
@@ -150,27 +181,15 @@ if (context && 'IntersectionObserver' in window) {
     const count = width < 650 ? 30 : stars.length;
     for (let index = 0; index < count; index++) {
       const { x, y, radius, depth, phase } = stars[index];
-      const drift = (time * .008 * depth + driftX * depth) % width;
+      const drift = (time * .004 * depth + driftX * depth) % width;
       const left = (x * width + drift + width) % width;
       const top = y * height + (scrollOffset * .25 + driftY) * depth;
-      context.globalAlpha = (.36 + Math.sin(time * .0017 + phase) * .22) * depth;
+      context.globalAlpha = (.35 + Math.sin(time * .001 + phase) * .11) * depth;
       context.beginPath();
       context.arc(left, top, radius, 0, Math.PI * 2);
       context.fill();
     }
 
-    const pass = (time % 7300 - 6100) / 1200;
-    if (pass >= 0) {
-      const x = width * (.78 + pass * .14);
-      const y = height * (.15 + pass * .08);
-      context.globalAlpha = Math.sin(Math.PI * pass) * .72;
-      context.strokeStyle = '#baebff';
-      context.lineWidth = 1;
-      context.beginPath();
-      context.moveTo(x - 40, y - 14);
-      context.lineTo(x, y);
-      context.stroke();
-    }
   }
 
   function updatePlayback() {

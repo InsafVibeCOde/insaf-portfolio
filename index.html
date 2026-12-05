@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b11">
   <title>Insaf — сайты, CRM и Telegram-боты для бизнеса</title>
-  <meta name="description" content="Портфолио Insaf. Разработка сайтов, CRM и Telegram-ботов с помощью нейросетей. Примеры проектов и условия оплаты.">
+  <meta name="description" content="Портфолио Insaf. Разработка сайтов, CRM и Telegram-ботов с помощью нейросетей. Примеры сайтов, демо CRM и бота, презентации и PDF для бизнеса.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b11'/%3E%3Cpath d='M28 15h10l-7 34H21z' fill='%23a6f6ea'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=orbit4">
-  <script defer src="main.js?v=orbit4"></script>
+  <link rel="stylesheet" href="style.css?v=showcase5">
+  <script defer src="main.js?v=showcase5"></script>
 </head>
 <body id="top">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -16,7 +16,7 @@
 <div class="mast-band">
 <header class="mast wrap">
   <a class="logo" href="#top" aria-label="Insaf, в начало"><span class="brand-symbol" aria-hidden="true"></span>Insaf<span class="brand-dot">.</span></a>
-  <nav aria-label="По странице"><a href="#project">Работы</a><a href="#services">Услуги</a><a href="#payment">Оплата</a></nav>
+  <nav aria-label="По странице"><a href="#project">Работы</a><a href="#demo">Демо</a><a href="#payment">Оплата</a></nav>
 </header>
 </div>
 <main id="main">
@@ -31,7 +31,10 @@
       <div class="intro">
         <h1 id="hero-title"><span>Сайты, CRM</span><span>и Telegram-боты</span></h1>
         <p>Я Инсаф. Разрабатываю сайты и&nbsp;сервисы для малого бизнеса с&nbsp;помощью нейросетей.</p>
-        <a class="intro-link" href="#project">Смотреть работы <span class="down" aria-hidden="true"></span></a>
+        <div class="intro-actions">
+          <a class="intro-link" href="#project">Смотреть работы <span class="down" aria-hidden="true"></span></a>
+          <a class="demo-link" href="#demo">Попробовать CRM и бота</a>
+        </div>
       </div>
     </div>
     <button class="motion-toggle" type="button" aria-label="Движение фона" aria-pressed="true" title="Включить или остановить движение фона"></button>
@@ -47,93 +50,97 @@
     <div class="wrap">
       <div class="section-heading" data-reveal>
         <h2 id="case-name">Мои работы</h2>
-        <p>Попробуйте калькулятор и поиск прямо здесь.</p>
+        <p>Переключите устройство и пролистайте снимки сайта внутри окна.</p>
       </div>
       <div class="projects">
-        <article class="project project-lux" data-reveal>
+        <article class="project" data-reveal>
+          <div class="project-window" data-device="desktop">
+            <div class="project-toolbar">
+              <span class="window-address">Люкс Монтаж</span>
+              <div class="device-picker" role="group" aria-label="Размер экрана сайта «Люкс Монтаж»">
+                <button type="button" data-device-option="desktop" aria-pressed="true">Компьютер</button>
+                <button type="button" data-device-option="mobile" aria-pressed="false">Телефон</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <div class="site-viewport" tabindex="0" role="region" aria-label="Прокручиваемое превью сайта «Люкс Монтаж»">
+                <img src="assets/lux-desktop.jpg" data-device-screen="desktop" alt="Главная страница сайта «Люкс Монтаж» на компьютере" width="1250" height="1910" loading="lazy">
+                <img src="assets/lux-mobile.jpg" data-device-screen="mobile" alt="Главная страница сайта «Люкс Монтаж» на телефоне" width="390" height="1910" loading="lazy" hidden>
+              </div>
+            </div>
+          </div>
           <div class="project-copy">
             <h3>Люкс Монтаж</h3>
-            <p>Сайт для монтажников натяжных потолков в Казани. Заказчик смотрит готовые работы и рассчитывает стоимость своего потолка.</p>
-            <a href="https://insafvibecode.github.io/natyazhnye-potolki/" target="_blank" rel="noopener noreferrer">Посмотреть сайт <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-preview">
-            <div class="preview-tools" role="group" aria-label="Вид проекта Люкс Монтаж">
-              <button type="button" data-view="demo" aria-pressed="true">Калькулятор</button>
-              <button type="button" data-view="photo" aria-pressed="false">Скриншот</button>
-            </div>
-            <div class="preview-content" data-pane="demo">
-              <div class="drawing" aria-hidden="true"><span class="plan-size" id="plan-size"></span><div class="room-plan"><i></i><i></i><i></i><i></i></div></div>
-              <div class="area-row"><label for="area">Площадь потолка</label><b id="area-display">18 м²</b></div>
-              <input type="range" id="area" min="1" max="100" value="18" aria-valuetext="18 м²">
-              <div class="estimate"><span>Предварительно</span><output for="area" id="estimate">от 18 230 ₽</output></div>
-              <p class="demo-note">В примере 4 угла, 4 светильника и обход одной трубы.</p>
-            </div>
-            <div data-pane="photo" hidden><img loading="lazy" src="assets/gallery.jpg" width="1260" height="790" alt="Галерея потолков на сайте «Люкс Монтаж» с фотографией люстры в гостиной."></div>
+            <p>Сайт для монтажников натяжных потолков в Казани. На главной есть фотографии готовых работ и примеры освещения.</p>
+            <a href="https://insafvibecode.github.io/natyazhnye-potolki/" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <article class="project project-zaman" data-reveal>
+        <article class="project" data-reveal>
+          <div class="project-window" data-device="desktop">
+            <div class="project-toolbar">
+              <span class="window-address">ЗАМАНТОРГ</span>
+              <div class="device-picker" role="group" aria-label="Размер экрана сайта «ЗАМАНТОРГ»">
+                <button type="button" data-device-option="desktop" aria-pressed="true">Компьютер</button>
+                <button type="button" data-device-option="mobile" aria-pressed="false">Телефон</button>
+              </div>
+            </div>
+            <div class="preview-stage">
+              <div class="site-viewport" tabindex="0" role="region" aria-label="Прокручиваемое превью сайта «ЗАМАНТОРГ»">
+                <img src="assets/zaman-desktop.jpg" data-device-screen="desktop" alt="Главная страница сайта «ЗАМАНТОРГ» на компьютере" width="1250" height="1910" loading="lazy">
+                <img src="assets/zaman-mobile.jpg" data-device-screen="mobile" alt="Главная страница сайта «ЗАМАНТОРГ» на телефоне" width="390" height="1910" loading="lazy" hidden>
+              </div>
+            </div>
+          </div>
           <div class="project-copy">
             <h3>ЗАМАНТОРГ</h3>
-            <p>Каталог поставщика труб и арматуры. Покупатель находит нужную деталь по названию. Для примера я выбрал пять позиций из каталога.</p>
-            <a href="https://insafvibecode.github.io/zamantorg/catalog.html" target="_blank" rel="noopener noreferrer">Открыть каталог <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-preview">
-            <div class="preview-tools" role="group" aria-label="Вид проекта ЗАМАНТОРГ">
-              <button type="button" data-view="demo" aria-pressed="true">Поиск товаров</button>
-              <button type="button" data-view="photo" aria-pressed="false">Скриншот</button>
-            </div>
-            <div class="preview-content" data-pane="demo">
-              <label for="catalog-query">Поиск по названию</label>
-              <input type="search" id="catalog-query" placeholder="Например, фланец" autocomplete="off" maxlength="100">
-              <div class="quick-search" role="group" aria-label="Быстрый поиск">
-                <button type="button" data-term="фланец">Фланцы</button>
-                <button type="button" data-term="трубы">Трубы</button>
-                <button type="button" data-term="">Все товары</button>
-              </div>
-              <ul class="product-list">
-                <li>Фланец стальной плоский</li>
-                <li>Фланец стальной воротниковый</li>
-                <li>ПЭ трубы для водоснабжения</li>
-                <li>ПЭ трубы для газификации</li>
-                <li>Задвижка чугунная 30ч39р</li>
-              </ul>
-              <p class="demo-note" id="search-status" role="status">Найдено позиций — 5</p>
-            </div>
-            <div data-pane="photo" hidden><img loading="lazy" src="assets/zamantorg.jpg" width="1140" height="720" alt="Каталог ЗАМАНТОРГ с поиском и разделами арматуры, труб и фланцев."></div>
+            <p>Сайт поставщика труб и арматуры. С главной страницы покупатель может узнать, что есть на складе и как компания доставляет заказы.</p>
+            <a href="https://insafvibecode.github.io/zamantorg/" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
     </div>
   </section>
-  <section id="services" class="services wrap" aria-labelledby="services-name" data-reveal>
-    <div>
-      <h2 id="services-name">Что я<br>разрабатываю</h2>
-      <div class="offer">
-        <article><h3>Сайты</h3><p>Покажу на сайте ваши работы, услуги и цены. Если стоимость зависит от размеров или комплектации, добавлю калькулятор.</p></article>
-        <article><h3>CRM-системы</h3><p>Настрою учёт заказов. В карточке будут видны договорённости, срок и следующий шаг.</p></article>
-        <article><h3>Telegram-боты</h3><p>Сделаю бота для частых вопросов и уведомлений. Бот сообщит номер новой заявки, а контакты заказчика останутся в CRM.</p></article>
-      </div>
+  <section id="demo" class="workflow wrap" aria-labelledby="demo-title" data-reveal>
+    <div class="section-heading">
+      <h2 id="demo-title">CRM и бот<br>в действии</h2>
+      <p>Добавьте пробную заявку на тент. Проведите её через CRM и спросите бота, на каком она этапе.</p>
     </div>
-    <div class="studio" data-mode="site" aria-label="Примеры того, что я разрабатываю">
-      <div class="viewer" aria-live="polite" aria-atomic="true">
-        <div class="sheet" data-screen="site">
-          <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Люкс Монтаж</span></div>
-          <img src="assets/lux-montage.jpg" width="1260" height="790" alt="Главная страница сайта «Люкс Монтаж» с фотографией потолка и кнопкой расчёта.">
+    <div class="workflow-toolbar">
+      <button class="action-button" type="button" id="create-order">Добавить пробную заявку</button>
+      <button class="quiet-button" type="button" id="reset-demo" disabled>Начать заново</button>
+    </div>
+    <div class="workflow-panels">
+      <section class="workflow-panel crm-panel" aria-labelledby="crm-title">
+        <div class="panel-header"><span class="panel-icon crm-icon" aria-hidden="true"></span><h3 id="crm-title">Заявки в CRM</h3></div>
+        <p class="panel-empty" id="empty-order">Пока заявок нет. Здесь появятся параметры заказа и его статус.</p>
+        <article class="order-card" id="demo-order" hidden>
+          <div class="order-heading"><strong>Тент на каркас</strong><span>№ 104</span></div>
+          <dl><div><dt>Размер</dt><dd>3 × 5 м</dd></div><div><dt>Пожелание</dt><dd>Рассчитать стоимость с креплениями</dd></div><div><dt>Источник</dt><dd>Сайт</dd></div></dl>
+          <div class="order-actions">
+            <span class="order-status" id="order-status" data-stage="0" aria-live="polite">Новая</span>
+            <button class="quiet-button" type="button" id="advance-order">Взять в расчёт</button>
+          </div>
+        </article>
+      </section>
+      <section class="workflow-panel bot-panel" aria-labelledby="bot-title">
+        <div class="panel-header"><span class="panel-icon bot-icon" aria-hidden="true"></span><h3 id="bot-title">Telegram-бот</h3></div>
+        <div class="bot-feed" id="bot-feed" role="log" aria-label="Переписка с демо-ботом" aria-live="polite" tabindex="0">
+          <p class="message from-bot">Я сообщу, когда появится новая заявка.</p>
         </div>
-        <div class="sheet mock" data-screen="crm" hidden>
-          <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Пример CRM</span></div>
-          <div class="mockbody"><strong>Заказы</strong><div class="tableline tablehead"><span>Номер</span><span>Статус</span></div>
-          <div class="tableline"><b>№ 104</b><span class="status s1">Новая заявка</span></div><div class="tableline"><b>№ 103</b><span class="status s2">На расчёте</span></div><div class="tableline"><b>№ 102</b><span class="status s3">В работе</span></div></div>
-        </div>
-        <div class="sheet mock" data-screen="bot" hidden>
-          <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Пример Telegram-бота</span></div>
-          <div class="mockbody chat"><strong>Бот мастерской</strong><div class="bubble in">Новая заявка № 104</div><div class="bubble out">Сколько заявок на расчёте?</div><div class="bubble in">На расчёте — 3 заявки.</div></div>
-        </div>
+        <div class="bot-actions"><button class="quiet-button" type="button" id="ask-status" disabled>Узнать статус заявки</button></div>
+      </section>
+    </div>
+    <p class="demo-disclaimer">Это демо с тестовой заявкой. Переписка остаётся на этой странице.</p>
+  </section>
+  <section id="services" class="services" aria-labelledby="services-name">
+    <div class="wrap">
+      <div class="section-heading" data-reveal>
+        <h2 id="services-name">Что ещё могу<br>сделать для бизнеса</h2>
       </div>
-      <div class="switcher" role="group" aria-label="Выбрать направление">
-        <button type="button" data-show="site" aria-pressed="true">Сайты</button>
-        <button type="button" data-show="crm" aria-pressed="false">CRM</button>
-        <button type="button" data-show="bot" aria-pressed="false">Боты</button>
+      <div class="offer">
+        <article><h3>Презентации</h3><p>Соберу слайды для встречи, выступления или продажи услуги. Оформлю ваши материалы и выстрою рассказ.</p></article>
+        <article><h3>PDF и документы</h3><p>Подготовлю коммерческое предложение, каталог, прайс-лист или инструкцию, которую удобно переслать клиенту.</p></article>
+        <article><h3>Автоматизация и инструменты</h3><p>Свяжу сайт, CRM и бота. Если у вас другая задача, могу собрать отдельный калькулятор, отчёт или сервис под ваш процесс.</p></article>
       </div>
     </div>
   </section>
