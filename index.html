@@ -7,8 +7,8 @@
   <title>Insaf — сайты, CRM и Telegram-боты для бизнеса</title>
   <meta name="description" content="Портфолио Insaf. Разработка сайтов, CRM и Telegram-ботов с помощью нейросетей. Примеры проектов и условия оплаты.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d40a5'/%3E%3Cpath d='M28 15h10l-7 34H21z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css?v=studio2">
+  <script defer src="main.js?v=studio2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
@@ -20,10 +20,10 @@
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="intro">
       <h1 id="hero-title">Сайты, CRM<br>и Telegram-боты</h1>
-      <p>Я Инсаф. Разрабатываю сайты и&nbsp;сервисы для малого бизнеса с&nbsp;помощью нейросетей. Сам пишу и&nbsp;проверяю код, показываю результат и&nbsp;вношу правки.</p>
+      <p>Я Инсаф. Разрабатываю сайты и&nbsp;сервисы для малого бизнеса с&nbsp;помощью нейросетей. Со мной можно сделать сайт с&nbsp;расчётом стоимости, наладить учёт заказов или подключить бота для уведомлений.</p>
       <a class="intro-link" href="#project">Посмотреть работы <span class="down" aria-hidden="true">↓</span></a>
     </div>
-    <div class="studio" aria-label="Примеры того, что я разрабатываю">
+    <div class="studio" data-mode="site" aria-label="Примеры того, что я разрабатываю">
       <div class="viewer" aria-live="polite" aria-atomic="true">
         <div class="sheet" data-screen="site">
           <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Люкс Монтаж</span></div>
@@ -54,18 +54,59 @@
   <section id="project" class="case" aria-labelledby="case-name">
     <div class="wrap">
       <h2 id="case-name">Мои работы</h2>
+      <p class="gallery-intro">Попробуйте калькулятор и поиск прямо здесь.</p>
       <div class="projects">
-        <article class="project">
-          <img loading="lazy" src="assets/gallery.jpg" width="1260" height="790" alt="Галерея готовых потолков с фотографией подсвеченной люстры в гостиной.">
-          <h3>Люкс Монтаж</h3>
-          <p>Сайт для монтажников натяжных потолков в Казани. Посетитель выбирает освещение по фотографиям готовых работ и считает примерную стоимость потолка в калькуляторе.</p>
-          <a href="https://insafvibecode.github.io/natyazhnye-potolki/" target="_blank" rel="noopener noreferrer">Посмотреть сайт <span aria-hidden="true">↗</span></a>
+        <article class="project project-lux">
+          <div class="project-copy">
+            <h3>Люкс Монтаж</h3>
+            <p>Сайт для монтажников натяжных потолков в Казани. Заказчик смотрит готовые работы и рассчитывает стоимость своего потолка.</p>
+            <a href="https://insafvibecode.github.io/natyazhnye-potolki/" target="_blank" rel="noopener noreferrer">Посмотреть сайт <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-preview">
+            <div class="preview-tools" role="group" aria-label="Вид проекта Люкс Монтаж">
+              <button type="button" data-view="demo" aria-pressed="true">Калькулятор</button>
+              <button type="button" data-view="photo" aria-pressed="false">Скриншот</button>
+            </div>
+            <div class="preview-content" data-pane="demo">
+              <div class="drawing" aria-hidden="true"><span class="plan-size" id="plan-size"></span><div class="room-plan"><i></i><i></i><i></i><i></i></div></div>
+              <div class="area-row"><label for="area">Площадь потолка</label><b id="area-display">18 м²</b></div>
+              <input type="range" id="area" min="1" max="100" value="18" aria-valuetext="18 м²">
+              <div class="estimate"><span>Предварительно</span><output for="area" id="estimate">от 18 230 ₽</output></div>
+              <p class="demo-note">В примере 4 угла, 4 светильника и обход одной трубы.</p>
+            </div>
+            <div data-pane="photo" hidden><img loading="lazy" src="assets/gallery.jpg" width="1260" height="790" alt="Галерея потолков на сайте «Люкс Монтаж» с фотографией люстры в гостиной."></div>
+          </div>
         </article>
-        <article class="project">
-          <img loading="lazy" src="assets/zamantorg.jpg" width="1140" height="720" alt="Каталог ЗАМАНТОРГ с поиском и разделами трубопроводной арматуры, труб и фланцев.">
-          <h3>ЗАМАНТОРГ</h3>
-          <p>Сайт поставщика труб и арматуры. Покупатель может найти товар по названию или раскрыть категорию и посмотреть, какие изделия в неё входят.</p>
-          <a href="https://insafvibecode.github.io/zamantorg/catalog.html" target="_blank" rel="noopener noreferrer">Открыть каталог <span aria-hidden="true">↗</span></a>
+        <article class="project project-zaman">
+          <div class="project-copy">
+            <h3>ЗАМАНТОРГ</h3>
+            <p>Каталог поставщика труб и арматуры. Покупатель находит нужную деталь по названию. Для примера я выбрал пять позиций из каталога.</p>
+            <a href="https://insafvibecode.github.io/zamantorg/catalog.html" target="_blank" rel="noopener noreferrer">Открыть каталог <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-preview">
+            <div class="preview-tools" role="group" aria-label="Вид проекта ЗАМАНТОРГ">
+              <button type="button" data-view="demo" aria-pressed="true">Поиск товаров</button>
+              <button type="button" data-view="photo" aria-pressed="false">Скриншот</button>
+            </div>
+            <div class="preview-content" data-pane="demo">
+              <label for="catalog-query">Поиск по названию</label>
+              <input type="search" id="catalog-query" placeholder="Например, фланец" autocomplete="off" maxlength="100">
+              <div class="quick-search" role="group" aria-label="Быстрый поиск">
+                <button type="button" data-term="фланец">Фланцы</button>
+                <button type="button" data-term="трубы">Трубы</button>
+                <button type="button" data-term="">Все товары</button>
+              </div>
+              <ul class="product-list">
+                <li>Фланец стальной плоский</li>
+                <li>Фланец стальной воротниковый</li>
+                <li>ПЭ трубы для водоснабжения</li>
+                <li>ПЭ трубы для газификации</li>
+                <li>Задвижка чугунная 30ч39р</li>
+              </ul>
+              <p class="demo-note" id="search-status" role="status">Найдено позиций — 5</p>
+            </div>
+            <div data-pane="photo" hidden><img loading="lazy" src="assets/zamantorg.jpg" width="1140" height="720" alt="Каталог ЗАМАНТОРГ с поиском и разделами арматуры, труб и фланцев."></div>
+          </div>
         </article>
       </div>
     </div>
