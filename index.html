@@ -3,46 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7f4">
+  <meta name="theme-color" content="#121d31">
   <title>Insaf — сайты, CRM и Telegram-боты для бизнеса</title>
   <meta name="description" content="Портфолио Insaf. Разработка сайтов, CRM и Telegram-ботов с помощью нейросетей. Примеры проектов и условия оплаты.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d40a5'/%3E%3Cpath d='M28 15h10l-7 34H21z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=studio2">
-  <script defer src="main.js?v=studio2"></script>
+  <link rel="stylesheet" href="style.css?v=motion3">
+  <script defer src="main.js?v=motion3"></script>
 </head>
 <body id="top">
+<div class="reading-progress" aria-hidden="true"></div>
 <a class="skip" href="#main">К содержанию</a>
+<div class="mast-band">
 <header class="mast wrap">
   <a class="logo" href="#top" aria-label="Insaf, в начало">Insaf<span>.</span></a>
   <nav aria-label="По странице"><a href="#project">Мои работы</a><a href="#payment">Оплата</a></nav>
 </header>
+</div>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="intro">
-      <h1 id="hero-title">Сайты, CRM<br>и Telegram-боты</h1>
-      <p>Я Инсаф. Разрабатываю сайты и&nbsp;сервисы для малого бизнеса с&nbsp;помощью нейросетей. Со мной можно сделать сайт с&nbsp;расчётом стоимости, наладить учёт заказов или подключить бота для уведомлений.</p>
-      <a class="intro-link" href="#project">Посмотреть работы <span class="down" aria-hidden="true">↓</span></a>
-    </div>
-    <div class="studio" data-mode="site" aria-label="Примеры того, что я разрабатываю">
-      <div class="viewer" aria-live="polite" aria-atomic="true">
-        <div class="sheet" data-screen="site">
-          <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Люкс Монтаж</span></div>
-          <img src="assets/lux-montage.jpg" width="1260" height="790" alt="Главная страница сайта «Люкс Монтаж» с фотографией потолка и кнопкой расчёта.">
-        </div>
-        <div class="sheet mock" data-screen="crm" hidden>
-          <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Пример CRM</span></div>
-          <div class="mockbody"><strong>Заказы</strong><div class="tableline tablehead"><span>Номер</span><span>Статус</span></div>
-          <div class="tableline"><b>№ 104</b><span class="status s1">Новая заявка</span></div><div class="tableline"><b>№ 103</b><span class="status s2">На расчёте</span></div><div class="tableline"><b>№ 102</b><span class="status s3">В работе</span></div></div>
-        </div>
-        <div class="sheet mock" data-screen="bot" hidden>
-          <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Пример Telegram-бота</span></div>
-          <div class="mockbody chat"><strong>Бот мастерской</strong><div class="bubble in">Новая заявка № 104</div><div class="bubble out">Сколько заявок на расчёте?</div><div class="bubble in">На расчёте — 3 заявки.</div></div>
-        </div>
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="hero wrap">
+      <div class="intro">
+        <h1 id="hero-title">Сайты, CRM<br><span>и Telegram-боты</span></h1>
+        <p>Я Инсаф. Разрабатываю сайты и&nbsp;сервисы для малого бизнеса с&nbsp;помощью нейросетей. Мои работы можно попробовать прямо на этой странице.</p>
+        <a class="intro-link" href="#project">Посмотреть работы <span class="down" aria-hidden="true"></span></a>
       </div>
-      <div class="switcher" role="group" aria-label="Выбрать направление">
-        <button type="button" data-show="site" aria-pressed="true">Сайты</button>
-        <button type="button" data-show="crm" aria-pressed="false">CRM</button>
-        <button type="button" data-show="bot" aria-pressed="false">Боты</button>
+      <div class="studio" data-mode="site" aria-label="Примеры того, что я разрабатываю">
+        <div class="viewer" aria-live="polite" aria-atomic="true">
+          <div class="sheet" data-screen="site">
+            <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Люкс Монтаж</span></div>
+            <img src="assets/lux-montage.jpg" width="1260" height="790" alt="Главная страница сайта «Люкс Монтаж» с фотографией потолка и кнопкой расчёта.">
+          </div>
+          <div class="sheet mock" data-screen="crm" hidden>
+            <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Пример CRM</span></div>
+            <div class="mockbody"><strong>Заказы</strong><div class="tableline tablehead"><span>Номер</span><span>Статус</span></div>
+            <div class="tableline"><b>№ 104</b><span class="status s1">Новая заявка</span></div><div class="tableline"><b>№ 103</b><span class="status s2">На расчёте</span></div><div class="tableline"><b>№ 102</b><span class="status s3">В работе</span></div></div>
+          </div>
+          <div class="sheet mock" data-screen="bot" hidden>
+            <div class="windowbar" aria-hidden="true"><i></i><i></i><i></i><span>Пример Telegram-бота</span></div>
+            <div class="mockbody chat"><strong>Бот мастерской</strong><div class="bubble in">Новая заявка № 104</div><div class="bubble out">Сколько заявок на расчёте?</div><div class="bubble in">На расчёте — 3 заявки.</div></div>
+          </div>
+        </div>
+        <div class="switcher" role="group" aria-label="Выбрать направление">
+          <button type="button" data-show="site" aria-pressed="true">Сайты</button>
+          <button type="button" data-show="crm" aria-pressed="false">CRM</button>
+          <button type="button" data-show="bot" aria-pressed="false">Боты</button>
+        </div>
       </div>
     </div>
   </section>
@@ -56,7 +61,7 @@
       <h2 id="case-name">Мои работы</h2>
       <p class="gallery-intro">Попробуйте калькулятор и поиск прямо здесь.</p>
       <div class="projects">
-        <article class="project project-lux">
+        <article class="project project-lux" data-reveal>
           <div class="project-copy">
             <h3>Люкс Монтаж</h3>
             <p>Сайт для монтажников натяжных потолков в Казани. Заказчик смотрит готовые работы и рассчитывает стоимость своего потолка.</p>
@@ -77,7 +82,7 @@
             <div data-pane="photo" hidden><img loading="lazy" src="assets/gallery.jpg" width="1260" height="790" alt="Галерея потолков на сайте «Люкс Монтаж» с фотографией люстры в гостиной."></div>
           </div>
         </article>
-        <article class="project project-zaman">
+        <article class="project project-zaman" data-reveal>
           <div class="project-copy">
             <h3>ЗАМАНТОРГ</h3>
             <p>Каталог поставщика труб и арматуры. Покупатель находит нужную деталь по названию. Для примера я выбрал пять позиций из каталога.</p>
@@ -111,7 +116,7 @@
       </div>
     </div>
   </section>
-  <section id="payment" class="pay wrap" aria-labelledby="pay-title">
+  <section id="payment" class="pay wrap" aria-labelledby="pay-title" data-reveal>
     <div><h2 id="pay-title">Как проходит <br>оплата</h2><p>До начала работы согласуем задачу, стоимость и размер аванса.</p></div>
     <ol><li><div><h3>Аванс перед стартом</h3><p>Вы вносите предоплату, и я приступаю к разработке.</p></div></li>
     <li><div><h3>Остаток после сдачи</h3><p>Я показываю готовую работу и передаю результат. После сдачи вы оплачиваете оставшуюся сумму.</p></div></li></ol>

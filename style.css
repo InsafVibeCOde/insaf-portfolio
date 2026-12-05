@@ -59,7 +59,7 @@ h1{font-size:clamp(45px,5.15vw,82px);line-height:1.03;font-weight:730}
 .offer{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:34px 0 clamp(52px,6vw,95px);border-top:1px solid var(--rule)}
 .offer h2{font-size:clamp(23px,2.1vw,32px);margin-bottom:13px}
 .offer p,.pay p{color:var(--muted)}
-.case{background:#e6eadf;padding:clamp(42px,6vw,88px) 0}
+.case{padding:clamp(42px,6vw,88px) 0}
 #case-name,.pay h2{font-size:clamp(40px,4.3vw,68px)}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.8vw,70px) clamp(24px,4vw,60px);margin-top:clamp(24px,3.6vw,50px)}
 .project img{display:block;width:100%;height:auto;aspect-ratio:1.59;object-fit:cover;border:1px solid #00000012;border-radius:9px}
@@ -110,17 +110,11 @@ footer{border-top:1px solid var(--rule);padding-block:20px 26px}
 @keyframes spread-front{from{transform:rotate(0)}to{transform:rotate(-2deg) translate(-1%,0)}}
 
 /* The three previews share one stage. Its colour follows the selected service. */
-.studio[data-mode="crm"]{background:#205650}
-.studio[data-mode="bot"]{background:#304d75}
-.intro-link{background:var(--ink);color:white;border-radius:8px;padding:10px 18px}
-.intro-link:hover{background:#293849;text-decoration:none}
-.case{background:#18252e;color:#f4f7f7}
-.gallery-intro{margin-top:12px;color:#c7d4da}
+.studio[data-mode="crm"]{background-color:#205650}
+.studio[data-mode="bot"]{background-color:#304d75}
 .projects{gap:clamp(24px,4vw,60px)}
 .project{display:grid;grid-template-rows:auto 1fr;min-width:0;gap:18px}
 .project h3{margin:0 0 10px}
-.project-copy p{color:#d2dde0}
-.project-copy a{color:#c7daff}
 .project-preview{
   --tint:#f6f0e6;
   --accent:#7b4c19;
@@ -133,7 +127,6 @@ footer{border-top:1px solid var(--rule);padding-block:20px 26px}
   background:var(--tint);
   color:var(--ink);
 }
-.project-zaman .project-preview{--tint:#eef3f9;--accent:#244c81}
 .preview-tools{
   display:flex;
   align-items:center;
@@ -220,4 +213,195 @@ footer{border-top:1px solid var(--rule);padding-block:20px 26px}
 .studio[data-mode="bot"] .switcher:before{transform:translateX(200%)}
 @media(prefers-reduced-motion:no-preference){
   .switcher:before{transition:transform .26s cubic-bezier(.22,.8,.25,1)}
+}
+
+/* Opening section */
+:root {
+  --night: #121d31;
+  --ice: #c3dcff;
+  --ease-arrive: cubic-bezier(.23, 1, .32, 1);
+}
+
+.mast-band,
+.hero-band {
+  background: var(--night);
+  color: #f4f7ff;
+}
+
+.mast {border-color: #3b4961}
+.mast .logo span {color: #9fc8ff}
+.mast :focus-visible,
+.hero-band :focus-visible {outline-color: var(--ice)}
+
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3%;
+  padding-block: clamp(56px, 7vw, 112px);
+}
+
+.hero h1 {
+  font-size: clamp(46px, 5.55vw, 92px);
+  font-weight: 790;
+}
+
+.hero h1 span {color: var(--ice)}
+.intro p {color: #d1dcee;max-width: 42ch}
+.intro-link {
+  margin-top: 26px;
+  gap: 20px;
+  border-radius: 9px;
+  padding: 9px 12px 9px 16px;
+  background: #f0f5ff;
+  color: #15243c;
+}
+.intro-link:hover {background: #dbe9ff}
+
+.down {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: #d4e4fa;
+}
+.down::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.studio {
+  padding: clamp(34px, 4.6vw, 72px) clamp(26px, 5vw, 74px) 20px;
+  gap: 28px;
+  border-radius: 18px;
+  background: #273d94;
+  background-image: radial-gradient(ellipse at 76% 15%, #9ac9ff4d 0%, transparent 70%);
+}
+.studio::before,
+.studio::after {
+  border-color: #c3dbff5c;
+  aspect-ratio: 1.56;
+  width: 112%;
+  transform: rotate(-26deg);
+}
+.studio::before {top: -27%;left: -26%}
+.studio::after {bottom: -25%;right: -29%}
+.viewer::before {background: #7d9ce4}
+.viewer::after {background: #c2d7fa}
+.sheet {box-shadow: 5px 13px 35px #0000004d}
+
+.offer {
+  border-top: 0;
+  padding-block: clamp(30px, 4vw, 60px);
+}
+.offer article {border-top: 2px solid #a9b9d1;padding-top: 17px}
+
+/* Work samples */
+.case {background: #e2eaf4;color: var(--night)}
+.gallery-intro {margin-top: 12px;color: #47566c}
+.project-copy {
+  padding-top: 19px;
+  border-top: 1px solid #a5b5cb;
+}
+.project-copy p {color: #404e62}
+.project-copy a {color: #213c7c}
+.project-preview {
+  align-self: stretch;
+  border: 1px solid #00000013;
+}
+.project-zaman .project-preview {
+  --tint: #f1f6fc;
+  --accent: #244c81;
+}
+
+.pay ol {position:relative}
+.pay li {position:relative}
+.pay li::before {
+  position:relative;
+  z-index:1;
+  background: #e1ebfa;
+  border-color: #92a5c1;
+  color: #223e73;
+  font-weight: 730;
+}
+.pay li:first-child::after {
+  content: "";
+  position:absolute;
+  left:16px;
+  top:37px;
+  height:100%;
+  width:2px;
+  background:#92a5c1;
+  transform-origin:top;
+}
+
+.reading-progress {
+  pointer-events: none;
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #6699ec;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 960px) {
+  .hero h1 {font-size: clamp(38px, 5.35vw, 53px)}
+}
+
+@media (max-width: 790px) {
+  .hero {grid-template-columns: 1fr;gap: 34px;padding-block: 43px}
+  .hero h1 {font-size: clamp(39px, 8.1vw, 66px)}
+  .studio {gap: 18px;padding: 29px 11% 14px}
+  .offer article {border-top: 0;padding-top: 0}
+}
+
+@media (max-width: 580px) {
+  .hero {gap: 25px;padding-block: 34px}
+  .hero h1 {font-size: clamp(35px, 10.3vw, 55px)}
+  .intro-link {margin-top: 18px}
+  .studio {gap: 15px;padding: 25px 9% 12px}
+  .offer {padding-block: 4px 24px}
+  .offer article {padding-block: 22px}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project.in-view .project-preview {
+    animation: work-arrival .68s var(--ease-arrive) backwards;
+  }
+  .pay.in-view li:first-child::after {
+    animation: connect-steps .78s var(--ease-arrive) both;
+  }
+  .pay.in-view li:last-child::before {
+    animation: mark-step .48s .34s var(--ease-arrive) both;
+  }
+  .viewer::before,
+  .viewer::after {
+    transform-origin: 46% 88%;
+  }
+}
+
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .project-zaman.in-view .project-preview {
+    animation-delay: .10s;
+  }
+}
+
+@keyframes work-arrival {
+  from { transform: translateY(28px); opacity: .64; clip-path: inset(0 0 10% 0 round 14px); }
+  to { transform: none; opacity: 1; clip-path: inset(0 0 0 round 14px); }
+}
+
+@keyframes connect-steps {
+  from { transform: scaleY(.12); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes mark-step {
+  from { transform: translateY(4px); opacity: .55; }
+  to { transform: none; opacity: 1; }
 }

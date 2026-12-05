@@ -70,3 +70,56 @@ for (const button of suggestions) {
   });
 }
 filterCatalog();
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const hero = document.querySelector('.hero-band');
+const viewer = document.querySelector('.viewer');
+const progress = document.querySelector('.reading-progress');
+let scrollFrame = 0;
+
+function updateScrollEffects() {
+  scrollFrame = 0;
+  const position = Math.max(0, window.scrollY);
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const heroProgress = Math.min(1, position / hero.offsetHeight);
+  const distance = window.innerWidth > 790 ? 30 : 12;
+
+  progress.style.transform = 'scaleX(' + (scrollable > 0 ? Math.min(1, position / scrollable) : 0) + ')';
+  viewer.style.transform = 'translateY(' + (heroProgress * distance) + 'px)';
+}
+
+function requestScrollUpdate() {
+  if (motion.matches && !scrollFrame) {
+    scrollFrame = requestAnimationFrame(updateScrollEffects);
+  }
+}
+
+window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+window.addEventListener('resize', requestScrollUpdate);
+new ResizeObserver(requestScrollUpdate).observe(document.body);
+motion.addEventListener('change', () => {
+  if (motion.matches) {
+    requestScrollUpdate();
+  } else {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    progress.style.removeProperty('transform');
+    viewer.style.removeProperty('transform');
+  }
+});
+requestScrollUpdate();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -14% 0px', threshold: 0.08 });
+
+  for (const section of document.querySelectorAll('[data-reveal]')) {
+    observer.observe(section);
+  }
+}
