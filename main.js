@@ -74,6 +74,9 @@ filterCatalog();
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const hero = document.querySelector('.hero-band');
 const progress = document.querySelector('.reading-progress');
+const flyby = document.querySelector('.flyby');
+const flybyPlanet = document.querySelector('.flyby-planet');
+let scenePaused = false;
 let scrollFrame = 0;
 
 function requestScrollUpdate() {
@@ -82,7 +85,16 @@ function requestScrollUpdate() {
     scrollFrame = 0;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const position = Math.max(0, window.scrollY);
+    const bounds = flyby.getBoundingClientRect();
+    const view = window.innerHeight;
+    const crossing = Math.max(0, Math.min(1, (view - bounds.top) / (view + bounds.height)));
+
     progress.style.transform = 'scaleX(' + (scrollable > 0 ? Math.min(1, position / scrollable) : 0) + ')';
+    if (!scenePaused) {
+      const x = (0.5 - crossing) * bounds.width * .84;
+      const y = Math.sin(crossing * Math.PI) * -35 + 15;
+      flybyPlanet.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${crossing * 21 - 10}deg)`;
+    }
   });
 }
 
@@ -93,6 +105,7 @@ motion.addEventListener('change', () => {
   cancelAnimationFrame(scrollFrame);
   scrollFrame = 0;
   progress.style.removeProperty('transform');
+  flybyPlanet.style.removeProperty('transform');
   requestScrollUpdate();
 });
 requestScrollUpdate();
@@ -112,7 +125,6 @@ if (context && 'IntersectionObserver' in window) {
     phase: Math.random() * Math.PI * 2,
   }));
   let visible = false;
-  let paused = false;
   let frame = 0;
   let lastPaint = 0;
   let width = 0;
@@ -162,7 +174,7 @@ if (context && 'IntersectionObserver' in window) {
   }
 
   function updatePlayback() {
-    const running = motion.matches && visible && !paused && !document.hidden;
+    const running = motion.matches && visible && !scenePaused && !document.hidden;
     if (running && !frame) {
       frame = requestAnimationFrame(paint);
     } else if (!running) {
@@ -200,9 +212,10 @@ if (context && 'IntersectionObserver' in window) {
   });
   pauseButton.dataset.ready = '';
   pauseButton.addEventListener('click', () => {
-    paused = !paused;
-    pauseButton.setAttribute('aria-pressed', String(!paused));
+    scenePaused = !scenePaused;
+    pauseButton.setAttribute('aria-pressed', String(!scenePaused));
     updatePlayback();
+    requestScrollUpdate();
   });
   document.addEventListener('visibilitychange', updatePlayback);
   motion.addEventListener('change', updatePlayback);
